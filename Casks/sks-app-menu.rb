@@ -1,6 +1,6 @@
 cask "sks-app-menu" do
-  version "1.3.0"
-  sha256 "7fba6495ce0ef214b2ec40dd4af69382713e3f8feb163ad35bb1622837c6decd"
+  version "1.3.1"
+  sha256 "2c5b0b929f9f23d5db5aad417b45429efcb4b05135cafc0da10d048792fb42e2"
 
   url "https://github.com/siveesh/sks-app-menu/releases/download/v#{version}/SKsAppMenu-#{version}-arm64.dmg"
   name "SK's App Menu"

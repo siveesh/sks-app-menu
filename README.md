@@ -63,7 +63,7 @@ For an isolated manual run, pass `--store-directory /absolute/test/directory` af
 
 ```bash
 SK_APP_MENU_SIGNING_IDENTITY="Developer ID Application: Name (TEAMID)" \
-  ./scripts/package.sh 1.3.0-arm64
+  ./scripts/package.sh 1.3.1-arm64
 ```
 
 The script creates a signed DMG containing the app, Applications link, user guide, installation instructions and license. It refuses to overwrite an existing artifact and does not notarize. Without a signing identity it produces an ad-hoc local build, which is unsuitable as a normal public-download release. See [release instructions](docs/Distribution.md) and the separate [notarization guide](docs/Notarization.md).

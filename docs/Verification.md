@@ -161,3 +161,9 @@ The signed-in owner browser session created the public empty repositories `sivee
 - Homebrew `livecheck --cask` exits0:1.3.0 ==>1.3.0. Real-tap style/parse checks previously passed, and [tap main style CI](https://github.com/siveesh/homebrew-tap/actions/runs/43590933909) passes. Online new-cask audit exits1 solely with repository notability error (<30 forks, <30 watchers and <75 stars); it also emits an external rubocop-md obsolete-configuration warning. Logs public-cask-fetch.log, public-cask-livecheck.log and public-cask-audit.log. No Homebrew installation or clean-machine Gatekeeper approval inferred.
 - [Main governance CI](https://github.com/siveesh/sks-app-menu/actions/runs/43590923058) and [tag governance CI](https://github.com/siveesh/sks-app-menu/actions/runs/43590942180) pass. Native71-test result remains the locally recorded release qualification; the manual native workflow was not dispatched and no hosted native-test pass is claimed.
 - Official Homebrew submission deferred: actual notability audit failure, new-repository age and unresolved clean default-security qualification. Owner tap is available. Notarization remains explicitly deferred; no security bypass or credential submission performed.
+
+## 1.3.1 patch verification — 2026-12-02
+
+- `xcodebuild test` (scheme SKsAppMenu): 30 tests, 0 failures, including `testRefreshDropsUninstalledAppsButKeepsUnverified`.
+- `scripts/package.sh 1.3.1-arm64` with Developer ID Application (MURZTM33SD): DMG codesign verify passes; SHA256 2c5b0b929f9f23d5db5aad417b45429efcb4b05135cafc0da10d048792fb42e2. Not notarized; no Gatekeeper qualification claimed.
+- Installed app reports CFBundleShortVersionString 1.3.1, `codesign --verify --deep --strict` passes, launches. Release/tap results are recorded below once published.

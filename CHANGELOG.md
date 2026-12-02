@@ -2,6 +2,11 @@
 
 All notable project changes are documented here.
 
+## 1.3.1 (11) — 2026-12-02
+
+- Refresh now removes applications that are no longer installed instead of listing them as Missing in Manage Applications. Entries whose folder could not be scanned (Not verified) are kept.
+- Added a regression test; 30 app/core tests pass in the Xcode scheme.
+
 ## Unreleased
 
 - Project initialized from SK Project Template.

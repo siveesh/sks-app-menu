@@ -163,7 +163,8 @@ final class CatalogModel {
                 switch result {
                 case .success(let scan):
                     // Merge current preferences, including edits made while the worker ran.
-                    self.document.apps = CatalogReconciler.merge(existing: self.document.apps, scan: scan)
+                    // Uninstalled apps are dropped on refresh; unverified (unscannable) entries are kept.
+                    self.document.apps = CatalogReconciler.merge(existing: self.document.apps, scan: scan).filter { $0.availability != .missing }
                     self.scanWarnings = scan.warnings
                     self.changed()
                 case .failure(let error):

@@ -119,6 +119,16 @@ final class CatalogModelTests: XCTestCase {
         _ = await model.finishSaving()
     }
 
+    func testRefreshDropsUninstalledAppsButKeepsUnverified() async {
+        let missing = AppRecord(url: URL(fileURLWithPath: "/elsewhere/Gone.app"), name: "Gone", availability: .missing)
+        let unverified = AppRecord(url: URL(fileURLWithPath: "/old/Net.app"), name: "Net", availability: .unverified)
+        let model = CatalogModel(store: MemoryCatalogStore(document: CatalogDocument(apps: [missing, unverified])), roots: [], scanner: { _, _, _ in ScanResult(failedRoots: [URL(fileURLWithPath: "/old")]) })
+        await model.start()
+        for _ in 0..<100 where model.isScanning || model.document.apps.count > 1 { try? await Task.sleep(nanoseconds: 20_000_000) }
+        XCTAssertEqual(model.document.apps.map(\.name), ["Net"])
+        _ = await model.finishSaving()
+    }
+
     private func makeFixture() throws -> URL {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let app = root.appendingPathComponent("Test.app")

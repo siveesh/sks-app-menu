@@ -26,3 +26,7 @@ MIT/README/INSTALL/CONTRIBUTING/SECURITY/user guide, distribution/Homebrew/notar
 ## Commands
 
 ./script/build_and_run.sh --verify for Debug; ./scripts/test.sh full suite; swift test core. Use /usr/bin/python3 for local governance (default shim broken). SK_APP_MENU_SIGNING_IDENTITY="Developer ID Application: Name (TEAMID)" ./scripts/package.sh <new-version>-arm64 signs/packages without notarizing and refuses overwrite. Do not reuse published artifact versions or copy QA catalogs into normal storage. Follow docs/Notarization.md for future credential setup/submission/stapling. No passwords/keys in chat/Git.
+
+## 1.3.1 patch — 2026-12-02
+
+Refresh previously kept uninstalled apps as Missing entries with no way to remove them. `CatalogModel.refresh()` now drops `.missing` records after reconciliation (unverified records are kept; `CatalogReconciler` unchanged). Version 1.3.1/build 11, Developer ID signed, not notarized. DMG SHA256 `2c5b0b929f9f23d5db5aad417b45429efcb4b05135cafc0da10d048792fb42e2`. Installed to /Applications and launched. Cask updated to 1.3.1 and mirrored to the owner tap.

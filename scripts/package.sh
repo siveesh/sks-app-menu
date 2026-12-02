@@ -2,7 +2,7 @@
 # Explicit Developer ID signing is supported; notarization is a separate workflow.
 set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VERSION="${1:-1.3.0-arm64}"
+VERSION="${1:-1.3.1-arm64}"
 SIGNING_IDENTITY="${SK_APP_MENU_SIGNING_IDENTITY:--}"
 case "$VERSION" in *[!a-zA-Z0-9._-]*|'') echo 'Invalid artifact version' >&2; exit 2;; esac
 OUT="$ROOT_DIR/Release/SKsAppMenu-$VERSION.dmg"
